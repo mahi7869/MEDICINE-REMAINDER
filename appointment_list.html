@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>appointment page</title>
+    <style>
+    .container {
+        max-width: 800px;
+        margin: 40px auto;
+    }
+
+    h2 {
+        text-align: center;
+        color: #007bff;
+        margin-bottom: 30px;
+    }
+
+    .btn-add {
+        margin-bottom: 20px;
+    }
+
+    .list-group-item {
+        font-size: 16px;
+        padding: 15px 20px;
+        background-color: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .btn-danger {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+
+    .no-appts {
+        text-align: center;
+        color: #888;
+        font-style: italic;
+    }
+</style>
+</head>
+<body>
+	<div class="container">
+    <h2>My Appointments</h2>
+    <a href="{% url 'add_appointment' %}" class="btn btn-primary btn-add">+ Add Appointment</a>
+
+    {% if appointment %}
+        {% for a in appointment %}
+            <div class="list-group-item">
+                <div>
+                    <strong>Dr.{{ a.doctor_name }}</strong><br>
+                    <small>{{ a.hospital }}</small><br>
+                    <span>{{ a.appointment_date }} at {{ a.appointment_time }}</span>
+                </div>
+                <a href="{% url 'delete_appointment' a.pk %}" class="btn btn-danger">Delete</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-appts">No upcoming appointment.</p>
+    {% endif %}
+</div>
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>add appointment page</title>
+	<style>
+    .form-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 25px;
+        background-color: #f8f9fa;
+        border: 1px solid #e2e2e2;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #28a745;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input, select {
+        margin-bottom: 15px;
+        width: 100%;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border: none;
+        padding: 10px 20px;
+        width: 100%;
+        font-weight: bold;
+        color: white;
+        border-radius: 5px;
+        transition: background-color 0.2s ease;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+    }
+</style>
+</head>
+<body>
+	<div class="form-container">
+    <h2>Add New Appointment</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="id_doctor_name">Doctor's Name</label>
+        {{ form.doctor_name }}
+
+        <label for="id_hospital">Hospital / Clinic</label>
+        {{ form.hospital }}
+
+        <label for="id_appointment_date">Appointment Date</label>
+        {{ form.appointment_date }}
+
+        <label for="id_appointment_time">Appointment Time</label>
+        {{ form.appointment_time }}
+
+        <button type="submit" class="btn-success">Add Appointment</button>
+    </form>
+</div>
+
+{% endblock %}
+</body>
+</html>

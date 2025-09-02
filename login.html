@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="60"> 
+    <title>login page</title>
+</head>
+<style>
+    .login-box {
+        background: linear-gradient(135deg, #ffffff, #e0f7fa);
+        padding: 40px 30px;
+        border-radius: 12px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        margin: 60px auto;
+        text-align: center;
+    }
+
+    .login-box h2 {
+        color: #007bff;
+        margin-bottom: 25px;
+        font-size: 28px;
+    }
+
+    .login-box label {
+        float: left;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    .login-box input {
+        width: 100%;
+        padding: 12px 10px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    .login-box input:focus {
+        border-color: #007bff;
+        outline: none;
+        background-color: #f0f8ff;
+    }
+
+    .login-box button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-box button:hover {
+        background-color: #0056b3;
+    }
+
+    .login-box .error {
+        color: red;
+        margin-bottom: 15px;
+    }
+</style>
+<body>
+<div class="login-box">
+    <h2>Login to Medicine Tracker</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {% if form.errors %}
+            <p class="error">Invalid username or password. Try again.</p>
+        {% endif %}
+        <div class="form-group">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+        </div>
+        <div class="form-group">
+            {{ form.password.label_tag }}
+            {{ form.password }}
+        </div>
+        <button type="submit">Login</button>
+    </form>
+</div>
+{% endblock %}
+</body>
+</html>
